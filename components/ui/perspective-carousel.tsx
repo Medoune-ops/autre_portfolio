@@ -165,16 +165,24 @@ export function PerspectiveCarousel({
                     type="button"
                     aria-label={`Show ${item.title}`}
                     aria-current={isActive ? "true" : undefined}
-                    className="aspect-[3/4] w-full cursor-pointer"
+                    className="relative aspect-[4/5] w-full cursor-pointer overflow-hidden rounded-xl bg-slate-100 shadow-xl"
                     onClick={() => selectSlide(index)}
                   >
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={item.src}
+                      alt=""
+                      aria-hidden="true"
+                      draggable={false}
+                      className="absolute inset-0 h-full w-full scale-110 object-cover blur-xl brightness-90 saturate-150"
+                    />
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={item.src}
                       alt={item.alt ?? item.title}
                       draggable={false}
                       className={cn(
-                        "h-full w-full select-none rounded-lg object-cover shadow-xl",
+                        "relative h-full w-full select-none object-contain p-2 sm:p-3",
                         imageClassName
                       )}
                     />

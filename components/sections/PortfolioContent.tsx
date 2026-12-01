@@ -108,6 +108,14 @@ import {
 
 const PROJECT_GALLERY_ITEMS = [
   {
+    id: "tarteel",
+    title: "Tarteel",
+    discipline: "Application mobile / EdTech",
+    year: "2026",
+    alt: "Capture d'écran du projet Tarteel, application mobile d'apprentissage du Coran",
+    src: "/tarteel-screenshot.png",
+  },
+  {
     id: "portfolio-3d",
     title: "Portfolio 3D immersif",
     discipline: "Expérience 3D / WebGL",

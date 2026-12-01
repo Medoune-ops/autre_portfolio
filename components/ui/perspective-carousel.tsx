@@ -165,7 +165,10 @@ export function PerspectiveCarousel({
                     type="button"
                     aria-label={`Show ${item.title}`}
                     aria-current={isActive ? "true" : undefined}
-                    className="relative aspect-[4/5] w-full cursor-pointer overflow-hidden rounded-xl bg-slate-100 shadow-xl"
+                    className={cn(
+                      "relative aspect-[4/5] w-full cursor-pointer overflow-hidden rounded-xl bg-slate-100 shadow-xl transition-shadow duration-300",
+                      isActive ? "ring-2 ring-neon/35 ring-offset-2 ring-offset-bg" : "hover:shadow-2xl"
+                    )}
                     onClick={() => selectSlide(index)}
                   >
                     {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -189,7 +192,7 @@ export function PerspectiveCarousel({
                   </button>
 
                   <motion.p
-                    className={cn("whitespace-nowrap text-sm", labelClassName)}
+                    className={cn("whitespace-nowrap text-sm font-medium tracking-wide text-ice/80", labelClassName)}
                     animate={{
                       filter: isActive ? "blur(0px)" : "blur(2px)",
                       opacity: isActive ? 1 : 0,
@@ -205,15 +208,23 @@ export function PerspectiveCarousel({
         </motion.div>
       </div>
 
-      <div className="mx-auto mt-2 max-w-2xl px-4 text-center">
-        <p className="text-xs font-medium uppercase tracking-[0.18em] text-neon/80">
-          {meta || "Projet"}
+      <motion.div
+        key={currentIndex}
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.35, ease: "easeOut" }}
+        className="mx-auto mt-4 max-w-2xl px-4 text-center"
+      >
+        <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-neon/80">
+          {String(currentIndex + 1).padStart(2, "0")} / {String(items.length).padStart(2, "0")}
+          {meta ? <span className="mx-2 text-ice/30">•</span> : null}
+          {meta}
         </p>
-        <h3 className="mt-2 text-2xl font-semibold tracking-tight text-ice sm:text-3xl">
+        <h3 className="mt-3 text-2xl font-semibold tracking-tight text-ice sm:text-3xl">
           {currentItem.title}
         </h3>
         {currentItem.description ? (
-          <p className="mt-3 text-sm leading-relaxed text-ice/75 sm:text-base">
+          <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-ice/70 sm:text-base">
             {currentItem.description}
           </p>
         ) : null}
@@ -222,26 +233,26 @@ export function PerspectiveCarousel({
             href={currentItem.href}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-4 inline-flex items-center gap-2 rounded-full border border-neon/20 bg-white/70 px-4 py-2 text-sm font-semibold text-neon shadow-sm transition hover:bg-neon/10"
+            className="mt-5 inline-flex items-center gap-2 rounded-full border border-neon/20 bg-white/80 px-4 py-2 text-sm font-semibold text-neon shadow-soft transition hover:border-neon/35 hover:bg-neon/10"
           >
             Visiter {new URL(currentItem.href).hostname}
             <ExternalLink className="size-4" aria-hidden="true" />
           </a>
         ) : null}
-      </div>
+      </motion.div>
 
       {showControls && (
         <div
           className={cn(
-            "mx-auto mt-6 flex w-fit items-center justify-center gap-3 rounded-full border border-neutral-300/80 bg-neutral-200/70 px-2 text-neutral-700 shadow-sm backdrop-blur-sm dark:border-white/10 dark:bg-neutral-900/70 dark:text-neutral-100",
+            "mx-auto mt-6 flex w-fit items-center justify-center gap-3 rounded-full border border-slate-900/10 bg-white/80 px-2 py-1 text-ice shadow-soft backdrop-blur-sm",
             controlsClassName
           )}
         >
           <button
             type="button"
-            aria-label="Show previous slide"
+            aria-label="Projet précédent"
             disabled={isPreviousDisabled}
-            className="inline-flex size-9 items-center justify-center rounded-full transition-colors hover:bg-white/70 disabled:cursor-not-allowed disabled:opacity-35 dark:hover:bg-white/10"
+            className="inline-flex size-9 items-center justify-center rounded-full transition-colors hover:bg-neon/10 hover:text-neon disabled:cursor-not-allowed disabled:opacity-35"
             onClick={() => selectSlide(currentIndex - 1)}
           >
             <ChevronLeft className="size-5" />
@@ -253,11 +264,11 @@ export function PerspectiveCarousel({
                 <button
                   key={`${item.title}-${index}`}
                   type="button"
-                  aria-label={`Show slide ${index + 1}: ${item.title}`}
+                  aria-label={`Afficher le projet ${index + 1} : ${item.title}`}
                   aria-current={currentIndex === index ? "true" : undefined}
                   className={cn(
-                    "h-2 rounded-full bg-current transition-[width,opacity] duration-300",
-                    currentIndex === index ? "w-7 opacity-100" : "w-2 opacity-30"
+                    "h-2 rounded-full transition-[width,opacity,background-color] duration-300",
+                    currentIndex === index ? "w-7 bg-neon opacity-100" : "w-2 bg-ice/25 opacity-100 hover:bg-ice/40"
                   )}
                   onClick={() => selectSlide(index)}
                 />
@@ -267,9 +278,9 @@ export function PerspectiveCarousel({
 
           <button
             type="button"
-            aria-label="Show next slide"
+            aria-label="Projet suivant"
             disabled={isNextDisabled}
-            className="inline-flex size-9 items-center justify-center rounded-full transition-colors hover:bg-white/70 disabled:cursor-not-allowed disabled:opacity-35 dark:hover:bg-white/10"
+            className="inline-flex size-9 items-center justify-center rounded-full transition-colors hover:bg-neon/10 hover:text-neon disabled:cursor-not-allowed disabled:opacity-35"
             onClick={() => selectSlide(currentIndex + 1)}
           >
             <ChevronRight className="size-5" />

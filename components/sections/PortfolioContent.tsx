@@ -46,9 +46,9 @@ const ToolWheel = dynamic(() => import("@/components/ui/tool-wheel").then((m) =>
   ssr: false,
   loading: () => <div className="h-[62vh] min-h-[530px] w-full animate-pulse rounded-3xl bg-slate-100/70" aria-hidden="true" />,
 });
-const FerrisWheelGallery = dynamic(
-  () => import("@/components/ui/ferris-wheel-gallery").then((m) => m.FerrisWheelGallery),
-  { ssr: false, loading: () => <div className="h-[420px] w-full animate-pulse rounded-3xl bg-slate-100/70" aria-hidden="true" /> },
+const PerspectiveCarousel = dynamic(
+  () => import("@/components/ui/perspective-carousel").then((m) => m.PerspectiveCarousel),
+  { ssr: false, loading: () => <div className="h-[560px] w-full animate-pulse rounded-3xl bg-slate-100/70" aria-hidden="true" /> },
 );
 const BooksShowcase = dynamic(() => import("@/components/ui/BooksShowcase"), {
   ssr: false,
@@ -645,14 +645,18 @@ export function PortfolioContent({ active = true }: { active?: boolean }) {
               />
             </div>
 
-            <div ref={projectsRef} className="mt-12 min-h-[420px]">
+            <div ref={projectsRef} className="mt-12 min-h-[560px]">
               {showProjects ? (
-                <FerrisWheelGallery
+                <PerspectiveCarousel
                   items={PROJECT_GALLERY_ITEMS}
                   aria-label="Galerie des projets récents"
+                  loop
+                  slideWidth={240}
+                  showControls
+                  showDots
                 />
               ) : (
-                <div className="h-[420px] w-full animate-pulse rounded-3xl bg-slate-100/60" aria-hidden="true" />
+                <div className="h-[560px] w-full animate-pulse rounded-3xl bg-slate-100/60" aria-hidden="true" />
               )}
             </div>
 

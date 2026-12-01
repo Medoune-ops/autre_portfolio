@@ -114,7 +114,7 @@ const PROJECT_GALLERY_ITEMS = [
     year: "2026",
     alt: "Capture d'écran du projet Tarteel, application mobile d'apprentissage du Coran",
     description:
-      "Application mobile d'apprentissage du Coran inspirée de Duolingo : gamification, parcours par étapes, streaks et mascotte. Développée avec React Native et Expo.",
+      "Application mobile d'apprentissage du Coran : gamification, parcours par étapes, streaks et mascotte. Développée avec React Native et Expo.",
     href: "https://tarteel.sn",
     src: "/tarteel-screenshot.png",
   },

@@ -289,21 +289,21 @@ export function FerrisWheelGallery({
             <div className="relative aspect-[4/3] min-w-0 overflow-hidden rounded-2xl bg-muted shadow-soft md:aspect-[5/4] lg:aspect-[4/3]">
               {previous && view.previous !== view.index && <div ref={previousRef} data-previous-photo aria-hidden="true" className="absolute inset-0" style={{ opacity: 0 }}><Photo item={previous} /></div>}
               <div ref={photoRef} data-current-photo className="absolute inset-0"><Photo item={current} /></div>
-              <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />
+              <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent" />
               <span aria-hidden="true" className="absolute inset-0 rounded-2xl ring-1 ring-inset ring-white/10" />
 
               <div className="absolute inset-x-0 bottom-0 z-10 p-4 sm:p-5">
                 <div ref={captionRef} data-caption>
                   <p className="mb-2 inline-flex border-l-2 border-chart-2 pl-2 font-mono text-xs tracking-wider text-white/80">STUDY {String(view.index + 1).padStart(2, "0")}</p>
                   <h3 className="text-xl font-semibold leading-tight tracking-tight text-white sm:text-2xl">{current.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-white/80">{[current.discipline, current.year].filter((value) => value !== undefined && value !== "").join(" · ")}</p>
-                  {current.description ? <p className="mt-2 text-sm leading-relaxed text-white/75">{current.description}</p> : null}
+                  <p className="mt-2 text-sm leading-relaxed text-white/90 drop-shadow-[0_1px_2px_rgba(0,0,0,0.8)]">{[current.discipline, current.year].filter((value) => value !== undefined && value !== "").join(" · ")}</p>
+                  {current.description ? <p className="mt-2 text-sm leading-relaxed text-white/95 drop-shadow-[0_1px_2px_rgba(0,0,0,0.8)]">{current.description}</p> : null}
                   {current.href ? (
                     <a
                       href={current.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className={`mt-3 inline-flex items-center rounded-full border border-white/25 bg-white/10 px-3 py-1.5 text-xs font-semibold text-white backdrop-blur-sm transition hover:bg-white/20 ${focusRing}`}
+                      className={`mt-3 inline-flex items-center rounded-full border border-white/40 bg-black/30 px-3 py-1.5 text-xs font-semibold text-white backdrop-blur-sm transition hover:bg-black/45 ${focusRing}`}
                     >
                       Visiter {new URL(current.href).hostname}
                     </a>

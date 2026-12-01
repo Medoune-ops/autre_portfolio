@@ -10,6 +10,8 @@ export interface FerrisWheelItem {
   title: string;
   year?: string | number;
   discipline?: string;
+  description?: string;
+  href?: string;
 }
 
 type DivProps = React.ComponentProps<"div">;
@@ -295,6 +297,17 @@ export function FerrisWheelGallery({
                   <p className="mb-2 inline-flex border-l-2 border-chart-2 pl-2 font-mono text-xs tracking-wider text-white/80">STUDY {String(view.index + 1).padStart(2, "0")}</p>
                   <h3 className="text-xl font-semibold leading-tight tracking-tight text-white sm:text-2xl">{current.title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-white/80">{[current.discipline, current.year].filter((value) => value !== undefined && value !== "").join(" · ")}</p>
+                  {current.description ? <p className="mt-2 text-sm leading-relaxed text-white/75">{current.description}</p> : null}
+                  {current.href ? (
+                    <a
+                      href={current.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={`mt-3 inline-flex items-center rounded-full border border-white/25 bg-white/10 px-3 py-1.5 text-xs font-semibold text-white backdrop-blur-sm transition hover:bg-white/20 ${focusRing}`}
+                    >
+                      Visiter {new URL(current.href).hostname}
+                    </a>
+                  ) : null}
                 </div>
                 <div className="mt-4 flex items-center gap-2">
                   <button type="button" data-previous aria-label="Previous image" disabled={total < 2} onClick={() => request(selected - 1)} className={`flex size-9 shrink-0 items-center justify-center rounded-full border border-white/25 bg-white/10 text-white backdrop-blur-sm hover:bg-white/20 disabled:opacity-40 ${focusRing}`}><ArrowLeft className="size-3.5" aria-hidden="true" /></button>

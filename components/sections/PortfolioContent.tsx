@@ -645,18 +645,18 @@ export function PortfolioContent({ active = true }: { active?: boolean }) {
               />
             </div>
 
-            <div ref={projectsRef} className="mt-12 min-h-[560px]">
+            <div ref={projectsRef} className="mt-12 min-h-[680px]">
               {showProjects ? (
                 <PerspectiveCarousel
                   items={PROJECT_GALLERY_ITEMS}
                   aria-label="Galerie des projets récents"
                   loop
-                  slideWidth={240}
+                  slideWidth={320}
                   showControls
                   showDots
                 />
               ) : (
-                <div className="h-[560px] w-full animate-pulse rounded-3xl bg-slate-100/60" aria-hidden="true" />
+                <div className="h-[680px] w-full animate-pulse rounded-3xl bg-slate-100/60" aria-hidden="true" />
               )}
             </div>
 

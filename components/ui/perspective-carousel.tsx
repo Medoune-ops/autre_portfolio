@@ -132,7 +132,7 @@ export function PerspectiveCarousel({
       {...props}
     >
       <div
-        className={cn("relative h-[360px] overflow-hidden sm:h-[420px]", viewportClassName)}
+        className={cn("relative h-[440px] overflow-hidden sm:h-[520px]", viewportClassName)}
         style={{ perspective: "1200px" }}
       >
         <motion.div
@@ -165,7 +165,7 @@ export function PerspectiveCarousel({
                     type="button"
                     aria-label={`Show ${item.title}`}
                     aria-current={isActive ? "true" : undefined}
-                    className="aspect-[3/4] w-full cursor-pointer"
+                    className="aspect-[4/3] w-full cursor-pointer rounded-lg bg-slate-100/80 p-1"
                     onClick={() => selectSlide(index)}
                   >
                     {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -174,7 +174,7 @@ export function PerspectiveCarousel({
                       alt={item.alt ?? item.title}
                       draggable={false}
                       className={cn(
-                        "h-full w-full select-none rounded-lg object-cover shadow-xl",
+                        "h-full w-full select-none rounded-md object-contain shadow-lg",
                         imageClassName
                       )}
                     />

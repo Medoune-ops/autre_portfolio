@@ -614,19 +614,17 @@ export function PortfolioContent({ active = true }: { active?: boolean }) {
         </section>
 
         {/* PROJETS */}
-        <section id="projets" aria-labelledby="projets-titre" className="relative overflow-hidden py-24 sm:py-32">
+        <section id="projets" aria-labelledby="projets-titre" className="relative py-24 sm:py-32">
           <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-bg/[0.72]" />
-          <div aria-hidden="true" className="pointer-events-none absolute -top-24 left-1/2 h-72 w-[44rem] -translate-x-1/2 rounded-full bg-neon/10 blur-[120px]" />
-          <div aria-hidden="true" className="pointer-events-none absolute bottom-0 right-0 h-80 w-80 rounded-full bg-neon2/10 blur-[100px]" />
-
+          <div aria-hidden="true" className="pointer-events-none absolute top-24 left-1/2 h-64 w-[40rem] -translate-x-1/2 rounded-full bg-neon2/10 blur-[120px]" />
           <div className={`${CONTAINER} relative`}>
-            <div className="mx-auto max-w-3xl text-center">
+            <div className="max-w-2xl">
               <p className="text-sm font-medium tracking-[0.22em] text-neon uppercase">Portfolio &amp; Réalisations</p>
               <SectionTitle
                 as="h2"
                 id="projets-titre"
                 text="Projets récents"
-                className="mx-auto mt-3 max-w-2xl"
+                className="mt-3 max-w-xl"
                 fontSize={52}
                 fontWeight={700}
                 letterSpacing={-1.5}
@@ -640,42 +638,30 @@ export function PortfolioContent({ active = true }: { active?: boolean }) {
               <BlurText
                 as="p"
                 text="Donner vie aux idées : des réalisations où l'élégance du design visuel rencontre la puissance de l'ingénierie moderne."
-                className="mx-auto mt-5 max-w-2xl text-center text-base leading-relaxed text-ice/75 sm:text-lg"
+                className="mt-4 text-base leading-relaxed text-ice/80 sm:text-lg"
                 delay={50}
                 animateBy="words"
                 direction="top"
               />
             </div>
 
-            <div className="mt-14 rounded-[2rem] border border-slate-900/10 bg-white/70 p-4 shadow-soft backdrop-blur-sm sm:p-6 lg:p-8">
-              <div className="mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-slate-900/8 pb-5">
-                <div>
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-neon/80">Sélection</p>
-                  <p className="mt-1 text-sm text-ice/60">Parcourez les projets et découvrez leur contexte.</p>
-                </div>
-                <div className="rounded-full border border-neon/15 bg-neon/5 px-3 py-1.5 text-xs font-semibold text-neon">
-                  {PROJECT_GALLERY_ITEMS.length} projets
-                </div>
-              </div>
-
-              <div ref={projectsRef} className="min-h-[720px]">
-                {showProjects ? (
-                  <PerspectiveCarousel
-                    items={PROJECT_GALLERY_ITEMS}
-                    aria-label="Galerie des projets récents"
-                    loop
-                    slideWidth={320}
-                    showControls
-                    showDots
-                  />
-                ) : (
-                  <div className="h-[720px] w-full animate-pulse rounded-3xl bg-slate-100/60" aria-hidden="true" />
-                )}
-              </div>
+            <div ref={projectsRef} className="mt-12 min-h-[720px]">
+              {showProjects ? (
+                <PerspectiveCarousel
+                  items={PROJECT_GALLERY_ITEMS}
+                  aria-label="Galerie des projets récents"
+                  loop
+                  slideWidth={320}
+                  showControls
+                  showDots
+                />
+              ) : (
+                <div className="h-[720px] w-full animate-pulse rounded-3xl bg-slate-100/60" aria-hidden="true" />
+              )}
             </div>
 
-            <div className="mt-10 grid items-center gap-8 overflow-hidden rounded-[2rem] border border-slate-900/10 bg-gradient-to-br from-white/85 via-neon/5 to-neon2/10 p-8 shadow-soft sm:p-10 md:grid-cols-[minmax(0,1fr)_minmax(0,320px)]">
-              <div className="max-w-xl">
+            <div className="mt-16 grid items-center gap-10 overflow-hidden rounded-3xl border border-slate-900/10 bg-gradient-to-br from-white/90 via-neon/5 to-neon2/10 p-8 shadow-soft transition-shadow duration-300 hover:shadow-glow sm:p-10 md:grid-cols-[minmax(0,1fr)_minmax(0,340px)] md:gap-14">
+              <div className="max-w-md">
                 <p className="text-sm font-medium tracking-[0.22em] text-neon uppercase">Identité Visuelle &amp; Motion</p>
                 <SectionTitle
                   as="h3"
@@ -694,7 +680,7 @@ export function PortfolioContent({ active = true }: { active?: boolean }) {
                 <BlurText
                   as="p"
                   text="Créer une empreinte mémorable : l'alliance d'une direction artistique affûtée, d'effets visuels immersifs et d'une rigueur technique au service de chaque projet."
-                  className="mt-4 text-base leading-relaxed text-ice/75 sm:text-lg"
+                  className="mt-4 text-base leading-relaxed text-ice/80 sm:text-lg"
                   delay={40}
                   animateBy="words"
                   direction="top"
@@ -703,7 +689,7 @@ export function PortfolioContent({ active = true }: { active?: boolean }) {
                   {["Masque SVG", "Shader WebGPU", "React Bits"].map((tag) => (
                     <li
                       key={tag}
-                      className="rounded-full border border-neon/20 bg-white/75 px-3 py-1.5 text-xs font-semibold text-neon shadow-sm"
+                      className="rounded-full border border-neon/25 bg-white/70 px-3 py-1.5 text-xs font-semibold text-neon shadow-sm"
                     >
                       {tag}
                     </li>

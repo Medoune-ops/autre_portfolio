@@ -10,7 +10,7 @@ export function Skills() {
       <div className="mx-auto w-full max-w-[1304px] px-5 sm:px-8">
         <SectionHeading
           title="Compétences"
-          intro="De l'interface à la base de données : tout ce qu'il faut pour sortir un produit seul."
+          intro="De l'interface à la base de données, jusqu'à l'IA : tout ce qu'il faut pour sortir un produit seul."
         />
         <div className="mt-12 grid gap-px overflow-hidden rounded-2xl border-2 border-ink bg-line shadow-card sm:mt-14 sm:grid-cols-2 lg:grid-cols-4">
           {skillGroups.map((g) => (
@@ -31,7 +31,7 @@ export function Skills() {
                       {s.name}
                       {href ? (
                         <ArrowUpRight
-                          className="ml-auto h-3.5 w-3.5 shrink-0 text-muted opacity-0 transition-opacity group-hover:opacity-100"
+                          className="ml-auto h-3.5 w-3.5 shrink-0 text-muted opacity-60 transition-opacity sm:opacity-0 sm:group-hover:opacity-100"
                           aria-hidden="true"
                         />
                       ) : null}

@@ -25,9 +25,9 @@ function Status({ status }: { status: ShowcaseProject["status"] }) {
   const live = status === "En ligne";
   const done = status === "Terminé";
   return (
-    <span className="inline-flex items-center gap-2 rounded-full border border-line bg-paper px-3 py-1 text-sm font-semibold text-ink">
+    <span className="inline-flex items-center gap-1.5 rounded-full border border-line bg-paper px-2.5 py-0.5 text-xs font-semibold text-ink sm:gap-2 sm:px-3 sm:py-1 sm:text-sm">
       <span
-        className={`h-2 w-2 rounded-full ${live ? "bg-emerald-500" : done ? "bg-brand" : "bg-amber"}`}
+        className={`h-1.5 w-1.5 shrink-0 rounded-full sm:h-2 sm:w-2 ${live ? "bg-emerald-500" : done ? "bg-brand" : "bg-amber"}`}
         aria-hidden="true"
       />
       {status}
@@ -67,12 +67,58 @@ function StackChips({ items, dark = false }: { items: ShowcaseStackItem[]; dark?
   );
 }
 
+function MobileStackChips({ items }: { items: ShowcaseStackItem[] }) {
+  return (
+    <div className="-mx-1 overflow-x-auto overscroll-x-contain px-1 pb-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+      <ul className="flex w-max gap-1.5" aria-label="Technologies">
+        {items.map((s) => {
+          const cls =
+            "inline-flex shrink-0 items-center gap-1 rounded-md bg-paper px-2 py-1 text-xs font-medium text-ink transition-colors";
+          return (
+            <li key={s.name}>
+              {s.href ? (
+                <a
+                  href={s.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title={`Documentation ${s.name}`}
+                  className={`${cls} hover:bg-brand hover:text-white`}
+                >
+                  {s.name}
+                  <ArrowUpRight className="h-2.5 w-2.5" aria-hidden="true" />
+                </a>
+              ) : (
+                <span className={cls}>{s.name}</span>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  );
+}
+
 function ProjectMeta({ p, index }: { p: ShowcaseProject; index: number }) {
   const number = String(index + 1).padStart(2, "0");
   return (
     <div className="flex flex-wrap items-center justify-between gap-3">
       <p className="inline-flex items-center gap-2.5 text-xs font-bold uppercase tracking-[0.18em] text-brand">
         <span className="grid h-7 min-w-7 place-items-center rounded-lg border-2 border-ink bg-paper px-1.5 text-[11px] font-extrabold tracking-normal text-ink">
+          {number}
+        </span>
+        {p.featured ? "Projet principal" : "Projet"}
+      </p>
+      <Status status={p.status} />
+    </div>
+  );
+}
+
+function MobileMeta({ p, index }: { p: ShowcaseProject; index: number }) {
+  const number = String(index + 1).padStart(2, "0");
+  return (
+    <div className="flex items-center justify-between gap-2">
+      <p className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.16em] text-brand">
+        <span className="grid h-6 min-w-6 place-items-center rounded-md border-2 border-ink bg-paper px-1 text-[10px] font-extrabold tracking-normal text-ink">
           {number}
         </span>
         {p.featured ? "Projet principal" : "Projet"}
@@ -103,7 +149,7 @@ function Roles({ roles }: { roles: string[] }) {
 
 function ProjectSlide({ p, index }: { p: ShowcaseProject; index: number }) {
   return (
-    <article className="grid gap-7 rounded-2xl border-2 border-ink bg-white p-7 shadow-card xl:grid-cols-[1.08fr_0.92fr] xl:gap-9 xl:p-8">
+    <article className="hidden gap-7 rounded-2xl border-2 border-ink bg-white p-7 shadow-card lg:grid xl:grid-cols-[1.08fr_0.92fr] xl:gap-9 xl:p-8">
       <div className="flex flex-col">
         <ProjectMeta p={p} index={index} />
         <h3 className="mt-3 text-4xl font-extrabold tracking-tight text-ink">{p.title}</h3>
@@ -150,41 +196,60 @@ function ProjectSlide({ p, index }: { p: ShowcaseProject; index: number }) {
   );
 }
 
-function ProjectCard({ p, index }: { p: ShowcaseProject; index: number }) {
+function ProjectMobileSlide({ p, index }: { p: ShowcaseProject; index: number }) {
+  const hasLongStack = p.stacks.some((group) => group.items.length > 4);
   return (
-    <article className="flex flex-col rounded-2xl border-2 border-ink bg-white p-6 shadow-card sm:p-8">
-      <ProjectMeta p={p} index={index} />
-      <h3 className="mt-3 text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">{p.title}</h3>
-      <p className="mt-1.5 text-lg font-semibold text-brand">{p.tagline}</p>
-      <p className="mt-4 max-w-prose leading-relaxed text-muted">{p.description}</p>
+    <article className="flex flex-col rounded-2xl border-2 border-ink bg-white p-4 shadow-card lg:hidden">
+      <MobileMeta p={p} index={index} />
+      <h3 className="mt-2 text-2xl font-extrabold leading-tight tracking-tight text-ink">{p.title}</h3>
+      <p className="mt-0.5 text-sm font-semibold text-brand">{p.tagline}</p>
+      <p className="mt-2 line-clamp-4 text-[13px] leading-snug text-muted">{p.description}</p>
 
-      <ul className="mt-5 grid gap-2.5">
+      <ul className="mt-2.5 grid grid-cols-2 gap-x-3 gap-y-1">
         {p.features.map((f) => (
-          <li key={f} className="flex items-start gap-2.5 text-[15px] text-ink">
-            <Check className="mt-0.5 h-4 w-4 shrink-0 text-brand" aria-hidden="true" />
-            {f}
+          <li key={f} className="flex items-start gap-1.5 text-xs font-medium leading-snug text-ink">
+            <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-brand" aria-hidden="true" />
+            <span>{f}</span>
           </li>
         ))}
       </ul>
 
-      {p.roles ? <Roles roles={p.roles} /> : null}
+      {p.roles ? (
+        <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
+          <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-muted">Rôles</span>
+          {p.roles.map((r) => (
+            <span
+              key={r}
+              className="inline-flex items-center gap-1 rounded border border-line bg-paper px-1.5 py-0.5 text-[11px] font-medium leading-tight text-ink"
+            >
+              <span className="h-1 w-1 rounded-sm bg-brand" aria-hidden="true" />
+              {r}
+            </span>
+          ))}
+        </div>
+      ) : null}
 
-      <div className="mt-auto pt-6">
-        <p className="text-xs font-bold uppercase tracking-[0.16em] text-muted">Stack</p>
-        <div className="mt-2.5 grid gap-3">
+      <div className="mt-auto pt-3">
+        <div className="flex items-center justify-between gap-2">
+          <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-muted">Stack</p>
+          {hasLongStack ? (
+            <p className="text-[10px] font-medium text-muted/70">Glisse pour voir la doc →</p>
+          ) : null}
+        </div>
+        <div className="mt-1.5 space-y-2">
           {p.stacks.map((group) => (
             <div key={group.label ?? "stack"}>
               {group.label ? (
-                <p className="mb-1.5 text-xs font-semibold text-muted">{group.label}</p>
+                <p className="mb-1 text-[10px] font-semibold uppercase tracking-wide text-muted">{group.label}</p>
               ) : null}
-              <StackChips items={group.items} />
+              <MobileStackChips items={group.items} />
             </div>
           ))}
         </div>
         {p.href ? (
-          <div className="mt-6">
-            <Button variant="primary" href={p.href} className="w-full sm:w-auto">
-              {p.ctaLabel ?? "Ouvrir le site"} <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+          <div className="mt-3">
+            <Button variant="primary" href={p.href} className="min-h-10 w-full px-4 py-2 text-sm">
+              {p.ctaLabel ?? "Ouvrir le site"} <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
             </Button>
           </div>
         ) : null}
@@ -206,7 +271,6 @@ export function ProjectsShowcase({ projects }: { projects: ShowcaseProject[] }) 
     const apply = () => {
       const el = containerRef.current;
       if (!el) return;
-      if (!window.matchMedia("(min-width: 1024px)").matches) return;
 
       const header = document.querySelector("header");
       const offset = header ? header.getBoundingClientRect().height : 76;
@@ -299,63 +363,58 @@ export function ProjectsShowcase({ projects }: { projects: ShowcaseProject[] }) 
   };
 
   return (
-    <>
-      {/* Desktop : un projet à la fois, transitions pilotées par le scroll */}
-      <div
-        ref={containerRef}
-        className="relative mt-4 hidden lg:block"
-        style={{ height: `${total * 100}vh` }}
-      >
-        <div className="sticky top-[76px] flex h-[calc(100svh-76px)] flex-col justify-center py-4">
-          <div className="mx-auto w-full max-w-[1304px] px-8">
-            <div className="relative grid items-center">
-              {projects.map((p, i) => (
-                <div
-                  key={p.slug}
-                  ref={(node) => {
-                    cardRefs.current[i] = node;
-                  }}
-                  aria-hidden={i !== active}
-                  className={`col-start-1 row-start-1 transition-[opacity,transform,visibility] duration-300 ease-out will-change-transform ${
-                    i === active ? "" : "invisible opacity-0 pointer-events-none"
-                  }`}
-                >
-                  <ProjectSlide p={p} index={i} />
-                </div>
-              ))}
-            </div>
+    <div
+      ref={containerRef}
+      className="relative mt-3 sm:mt-4"
+      style={{ height: `${total * 100}vh` }}
+    >
+      <div className="sticky top-16 flex h-[calc(100svh-64px)] flex-col justify-center py-3 sm:top-[76px] sm:h-[calc(100svh-76px)] sm:py-4">
+        <div className="mx-auto w-full max-w-[1304px] px-5 sm:px-8">
+          <div className="relative grid items-center">
+            {projects.map((p, i) => (
+              <div
+                key={p.slug}
+                ref={(node) => {
+                  cardRefs.current[i] = node;
+                }}
+                aria-hidden={i !== active}
+                className={`col-start-1 row-start-1 transition-[opacity,transform,visibility] duration-300 ease-out will-change-transform ${
+                  i === active ? "" : "invisible opacity-0 pointer-events-none"
+                }`}
+              >
+                <ProjectSlide p={p} index={i} />
+                <ProjectMobileSlide p={p} index={i} />
+              </div>
+            ))}
+          </div>
 
-            <div className="mt-6 flex items-center justify-between gap-4">
-              <div className="flex items-center gap-2" aria-label="Choisir un projet">
-                {projects.map((p, i) => (
-                  <button
-                    key={p.slug}
-                    type="button"
-                    aria-current={i === active ? "true" : undefined}
-                    aria-label={`Projet ${i + 1} : ${p.title}`}
-                    title={p.title}
-                    onClick={() => goTo(i)}
-                    className={`h-2.5 rounded-full transition-all duration-300 ${
-                      i === active ? "w-10 bg-brand" : "w-2.5 bg-line hover:bg-brand/50"
+          <div className="mt-3 flex items-center justify-between gap-4 sm:mt-6">
+            <div className="flex items-center gap-1" aria-label="Choisir un projet">
+              {projects.map((p, i) => (
+                <button
+                  key={p.slug}
+                  type="button"
+                  aria-current={i === active ? "true" : undefined}
+                  aria-label={`Projet ${i + 1} : ${p.title}`}
+                  title={p.title}
+                  onClick={() => goTo(i)}
+                  className="group flex h-6 items-center px-0.5"
+                >
+                  <span
+                    className={`block h-2 rounded-full transition-all duration-300 sm:h-2.5 ${
+                      i === active ? "w-7 bg-brand sm:w-10" : "w-2 bg-line group-hover:bg-brand/50 sm:w-2.5"
                     }`}
                   />
-                ))}
-              </div>
-              <p className="text-sm font-semibold tabular-nums text-muted">
-                {String(active + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}
-                <span className="ml-2 font-normal text-muted/70">· faire défiler</span>
-              </p>
+                </button>
+              ))}
             </div>
+            <p className="text-xs font-semibold tabular-nums text-muted sm:text-sm">
+              {String(active + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}
+              <span className="ml-2 font-normal text-muted/70">· faire défiler</span>
+            </p>
           </div>
         </div>
       </div>
-
-      {/* Mobile et tablette : cartes empilées */}
-      <div className="mx-auto mt-10 grid w-full max-w-[1304px] gap-6 px-5 sm:mt-12 sm:gap-8 sm:px-8 lg:hidden">
-        {projects.map((p, i) => (
-          <ProjectCard key={p.slug} p={p} index={i} />
-        ))}
-      </div>
-    </>
+    </div>
   );
 }

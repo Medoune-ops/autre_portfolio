@@ -1,6 +1,7 @@
 import { ArrowUpRight, Check } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { docsUrl } from "@/lib/docs";
 import { projects, type Project } from "@/lib/site";
 
 function Status({ status }: { status: Project["status"] }) {
@@ -38,11 +39,27 @@ function ProjectCard({ p }: { p: Project }) {
         </ul>
 
         <ul className="mt-6 flex flex-wrap gap-2" aria-label="Technologies">
-          {p.stack.map((s) => (
-            <li key={s} className="rounded-md bg-paper px-2.5 py-1 text-sm font-medium text-ink">
-              {s}
-            </li>
-          ))}
+          {p.stack.map((s) => {
+            const href = docsUrl(s);
+            return (
+              <li key={s}>
+                {href ? (
+                  <a
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title={`Documentation ${s}`}
+                    className="inline-flex items-center gap-1 rounded-md bg-paper px-2.5 py-1 text-sm font-medium text-ink transition-colors hover:bg-brand hover:text-white"
+                  >
+                    {s}
+                    <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+                  </a>
+                ) : (
+                  <span className="rounded-md bg-paper px-2.5 py-1 text-sm font-medium text-ink">{s}</span>
+                )}
+              </li>
+            );
+          })}
         </ul>
 
         {p.href ? (

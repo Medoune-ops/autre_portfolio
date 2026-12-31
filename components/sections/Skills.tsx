@@ -1,5 +1,7 @@
+import { ArrowUpRight } from "lucide-react";
 import { BrandIcon } from "@/components/ui/BrandIcon";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { docsUrl } from "@/lib/docs";
 import { skillGroups } from "@/lib/site";
 
 export function Skills() {
@@ -15,18 +17,46 @@ export function Skills() {
             <div key={g.title} className="bg-white p-6 sm:p-7">
               <h3 className="text-lg font-bold text-ink">{g.title}</h3>
               <ul className="mt-5 grid gap-1">
-                {g.items.map((s) => (
-                  <li key={s.name} className="flex min-h-10 items-center gap-3 text-[15px] font-medium text-ink">
-                    <span className="flex h-5 w-5 shrink-0 items-center justify-center">
-                      {s.icon ? (
-                        <BrandIcon icon={s.icon} className="h-5 w-5" />
+                {g.items.map((s) => {
+                  const href = docsUrl(s.name);
+                  const content = (
+                    <>
+                      <span className="flex h-5 w-5 shrink-0 items-center justify-center">
+                        {s.icon ? (
+                          <BrandIcon icon={s.icon} className="h-5 w-5" />
+                        ) : (
+                          <span className="h-2 w-2 rounded-sm bg-amber" aria-hidden="true" />
+                        )}
+                      </span>
+                      {s.name}
+                      {href ? (
+                        <ArrowUpRight
+                          className="ml-auto h-3.5 w-3.5 shrink-0 text-muted opacity-0 transition-opacity group-hover:opacity-100"
+                          aria-hidden="true"
+                        />
+                      ) : null}
+                    </>
+                  );
+                  return (
+                    <li key={s.name}>
+                      {href ? (
+                        <a
+                          href={href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          title={`Documentation ${s.name}`}
+                          className="group flex min-h-10 items-center gap-3 text-[15px] font-medium text-ink transition-colors hover:text-brand"
+                        >
+                          {content}
+                        </a>
                       ) : (
-                        <span className="h-2 w-2 rounded-sm bg-amber" aria-hidden="true" />
+                        <span className="flex min-h-10 items-center gap-3 text-[15px] font-medium text-ink">
+                          {content}
+                        </span>
                       )}
-                    </span>
-                    {s.name}
-                  </li>
-                ))}
+                    </li>
+                  );
+                })}
               </ul>
             </div>
           ))}

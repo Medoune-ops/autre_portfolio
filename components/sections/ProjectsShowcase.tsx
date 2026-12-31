@@ -103,7 +103,7 @@ function Roles({ roles }: { roles: string[] }) {
 
 function ProjectSlide({ p, index }: { p: ShowcaseProject; index: number }) {
   return (
-    <article className="animate-project-in grid gap-7 rounded-2xl border-2 border-ink bg-white p-7 shadow-card xl:grid-cols-[1.08fr_0.92fr] xl:gap-9 xl:p-8">
+    <article className="grid gap-7 rounded-2xl border-2 border-ink bg-white p-7 shadow-card xl:grid-cols-[1.08fr_0.92fr] xl:gap-9 xl:p-8">
       <div className="flex flex-col">
         <ProjectMeta p={p} index={index} />
         <h3 className="mt-3 text-4xl font-extrabold tracking-tight text-ink">{p.title}</h3>
@@ -193,35 +193,94 @@ function ProjectCard({ p, index }: { p: ShowcaseProject; index: number }) {
   );
 }
 
+const HOLD = 0.7;
+
 export function ProjectsShowcase({ projects }: { projects: ShowcaseProject[] }) {
   const containerRef = useRef<HTMLDivElement>(null);
+  const cardRefs = useRef<Array<HTMLDivElement | null>>([]);
+  const rafRef = useRef<number | null>(null);
   const [active, setActive] = useState(0);
   const total = projects.length;
 
   useEffect(() => {
-    const update = () => {
+    const apply = () => {
       const el = containerRef.current;
       if (!el) return;
       if (!window.matchMedia("(min-width: 1024px)").matches) return;
+
       const header = document.querySelector("header");
       const offset = header ? header.getBoundingClientRect().height : 76;
       const rect = el.getBoundingClientRect();
       const stickyHeight = window.innerHeight - offset;
       const distance = rect.height - stickyHeight;
-      if (distance <= 0) {
-        setActive(0);
-        return;
+      if (distance <= 0) return;
+
+      const progress = Math.min(1, Math.max(0, (offset - rect.top) / distance));
+      const stepPos = progress * total;
+      let index = Math.floor(stepPos);
+      let k = 0;
+
+      if (index >= total - 1) {
+        index = total - 1;
+      } else {
+        const local = stepPos - index;
+        k = local <= HOLD ? 0 : Math.min(1, (local - HOLD) / (1 - HOLD));
       }
-      const progress = Math.min(0.9999, Math.max(0, (offset - rect.top) / distance));
-      setActive(Math.min(total - 1, Math.floor(progress * total)));
+
+      cardRefs.current.forEach((node, i) => {
+        if (!node) return;
+        let opacity = 0;
+        let x = 0;
+        let scale = 1;
+        let z = 1;
+        let pe = "none";
+
+        if (index === total - 1) {
+          if (i === index) {
+            opacity = 1;
+            z = 3;
+            pe = "auto";
+          }
+        } else if (i === index) {
+          opacity = 1 - k;
+          x = -k * 10;
+          scale = 1 - 0.04 * k;
+          z = 2;
+          pe = k < 0.5 ? "auto" : "none";
+        } else if (i === index + 1) {
+          opacity = k;
+          x = (1 - k) * 10;
+          scale = 0.96 + 0.04 * k;
+          z = 3;
+          pe = k >= 0.5 ? "auto" : "none";
+        }
+
+        node.style.opacity = String(opacity);
+        node.style.transform = `translate3d(${x}%, 0, 0) scale(${scale})`;
+        node.style.zIndex = String(z);
+        node.style.pointerEvents = pe;
+        node.style.visibility = opacity > 0.001 ? "visible" : "hidden";
+      });
+
+      const displayActive = k >= 0.5 ? Math.min(total - 1, index + 1) : index;
+      setActive((prev) => (prev === displayActive ? prev : displayActive));
     };
 
-    update();
-    window.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("resize", update);
+    const onScroll = () => {
+      if (rafRef.current !== null) return;
+      rafRef.current = window.requestAnimationFrame(() => {
+        rafRef.current = null;
+        apply();
+      });
+    };
+
+    apply();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
     return () => {
-      window.removeEventListener("scroll", update);
-      window.removeEventListener("resize", update);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (rafRef.current !== null) window.cancelAnimationFrame(rafRef.current);
     };
   }, [total]);
 
@@ -234,16 +293,14 @@ export function ProjectsShowcase({ projects }: { projects: ShowcaseProject[] }) 
     const stickyHeight = window.innerHeight - offset;
     const distance = rect.height - stickyHeight;
     if (distance <= 0) return;
-    const top =
-      window.scrollY + rect.top - offset + ((index + 0.5) / total) * distance;
+    const target = (index + 0.2) / total;
+    const top = window.scrollY + rect.top - offset + target * distance;
     window.scrollTo({ top, behavior: "smooth" });
   };
 
-  const current = projects[active];
-
   return (
     <>
-      {/* Desktop : un projet à la fois, piloté par le scroll */}
+      {/* Desktop : un projet à la fois, transitions pilotées par le scroll */}
       <div
         ref={containerRef}
         className="relative mt-4 hidden lg:block"
@@ -251,8 +308,21 @@ export function ProjectsShowcase({ projects }: { projects: ShowcaseProject[] }) 
       >
         <div className="sticky top-[76px] flex h-[calc(100svh-76px)] flex-col justify-center py-4">
           <div className="mx-auto w-full max-w-[1304px] px-8">
-            <div key={current.slug}>
-              <ProjectSlide p={current} index={active} />
+            <div className="relative grid items-center">
+              {projects.map((p, i) => (
+                <div
+                  key={p.slug}
+                  ref={(node) => {
+                    cardRefs.current[i] = node;
+                  }}
+                  aria-hidden={i !== active}
+                  className={`col-start-1 row-start-1 transition-[opacity,transform,visibility] duration-300 ease-out will-change-transform ${
+                    i === active ? "" : "invisible opacity-0 pointer-events-none"
+                  }`}
+                >
+                  <ProjectSlide p={p} index={i} />
+                </div>
+              ))}
             </div>
 
             <div className="mt-6 flex items-center justify-between gap-4">

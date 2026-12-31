@@ -165,11 +165,14 @@ export const projects: Project[] = [
 ];
 
 export type Skill = { name: string; icon?: SimpleIcon };
-export type SkillGroup = { title: string; items: Skill[] };
+export type SkillGroup = { title: string; short: string; description: string; items: Skill[] };
 
 export const skillGroups: SkillGroup[] = [
   {
     title: "Front-end",
+    short: "Front-end",
+    description:
+      "Interfaces réactives et applications web ou mobiles, du prototype jusqu'à la mise en production.",
     items: [
       { name: "Next.js", icon: siNextdotjs },
       { name: "React", icon: siReact },
@@ -187,6 +190,9 @@ export const skillGroups: SkillGroup[] = [
   },
   {
     title: "3D et animation",
+    short: "3D",
+    description:
+      "Scènes 3D, animations et visualisations de données pour donner de la profondeur aux interfaces.",
     items: [
       { name: "Three.js", icon: siThreedotjs },
       { name: "React Three Fiber" },
@@ -200,6 +206,9 @@ export const skillGroups: SkillGroup[] = [
   },
   {
     title: "Back-end",
+    short: "Back-end",
+    description:
+      "APIs robustes, authentification, paiements et intégration de services tiers.",
     items: [
       { name: "Node.js", icon: siNodedotjs },
       { name: "Express", icon: siExpress },
@@ -221,6 +230,9 @@ export const skillGroups: SkillGroup[] = [
   },
   {
     title: "Données",
+    short: "Données",
+    description:
+      "Modélisation, requêtes et stockage relationnel ou NoSQL, du schéma à la production.",
     items: [
       { name: "PostgreSQL", icon: siPostgresql },
       { name: "Prisma", icon: siPrisma },
@@ -237,6 +249,9 @@ export const skillGroups: SkillGroup[] = [
   },
   {
     title: "Déploiement et DevOps",
+    short: "DevOps",
+    description:
+      "Conteneurs, gestion de versions et mises en ligne automatisées pour livrer sereinement.",
     items: [
       { name: "Docker", icon: siDocker },
       { name: "Git", icon: siGit },
@@ -249,6 +264,9 @@ export const skillGroups: SkillGroup[] = [
   },
   {
     title: "IA",
+    short: "IA",
+    description:
+      "Transcription audio et intégration de modèles d'intelligence artificielle dans les produits.",
     items: [
       { name: "Whisper API" },
       { name: "faster-whisper" },
@@ -257,6 +275,9 @@ export const skillGroups: SkillGroup[] = [
   },
   {
     title: "Tests et outils",
+    short: "Outils",
+    description:
+      "Qualité du code, tests automatisés, documentation d'API et gestion de contenu.",
     items: [
       { name: "Vitest", icon: siVitest },
       { name: "Jest", icon: siJest },
@@ -269,6 +290,9 @@ export const skillGroups: SkillGroup[] = [
   },
   {
     title: "Design",
+    short: "Design",
+    description:
+      "Conception d'interfaces, prototypage et communication digitale pour des produits clairs et cohérents.",
     items: [
       { name: "Figma", icon: siFigma },
       { name: "Canva" },

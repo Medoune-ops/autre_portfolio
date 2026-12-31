@@ -82,17 +82,6 @@ export const projects: Project[] = [
       },
     ],
     href: "https://kaaydiangu.vercel.app/",
-    featured: true,
-  },
-  {
-    slug: "portfolio",
-    title: "Ce portfolio",
-    tagline: "Un site rapide avec un robot 3D",
-    description:
-      "La scène 3D ne se charge que lorsqu'elle apparaît à l'écran, pour garder la page légère sur mobile.",
-    status: "En ligne",
-    features: ["Scène Spline chargée à la demande", "Responsive du téléphone au grand écran"],
-    stacks: [{ items: ["Next.js 14", "Tailwind CSS", "Three.js", "Spline"] }],
   },
   {
     slug: "dark",
@@ -151,6 +140,16 @@ export const projects: Project[] = [
     stacks: [{ items: ["HTML5", "CSS3", "JavaScript", "TMDB API"] }],
     href: "https://github.com/Medoune-ops/Sunufilm",
     ctaLabel: "Voir le dépôt",
+  },
+  {
+    slug: "portfolio",
+    title: "Ce portfolio",
+    tagline: "Un site rapide avec un robot 3D",
+    description:
+      "La scène 3D ne se charge que lorsqu'elle apparaît à l'écran, pour garder la page légère sur mobile.",
+    status: "En ligne",
+    features: ["Scène Spline chargée à la demande", "Responsive du téléphone au grand écran"],
+    stacks: [{ items: ["Next.js 14", "Tailwind CSS", "Three.js", "Spline"] }],
   },
   {
     slug: "e-commerce",

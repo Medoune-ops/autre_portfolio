@@ -18,11 +18,16 @@ function Status({ status }: { status: Project["status"] }) {
   );
 }
 
-function StackChips({ group }: { group: StackGroup }) {
+function StackChips({ group, dark = false }: { group: StackGroup; dark?: boolean }) {
   return (
     <ul className="flex flex-wrap gap-2" aria-label={group.label ?? "Technologies"}>
       {group.items.map((s) => {
         const href = docsUrl(s);
+        const base = "inline-flex items-center gap-1 rounded-md px-2.5 py-1 text-sm font-medium transition-colors";
+        const tone = dark
+          ? "bg-white/10 text-white hover:bg-amber hover:text-ink"
+          : "bg-paper text-ink hover:bg-brand hover:text-white";
+        const plain = dark ? "bg-white/10 text-white" : "bg-paper text-ink";
         return (
           <li key={s}>
             {href ? (
@@ -31,13 +36,13 @@ function StackChips({ group }: { group: StackGroup }) {
                 target="_blank"
                 rel="noopener noreferrer"
                 title={`Documentation ${s}`}
-                className="inline-flex items-center gap-1 rounded-md bg-paper px-2.5 py-1 text-sm font-medium text-ink transition-colors hover:bg-brand hover:text-white"
+                className={`${base} ${tone}`}
               >
                 {s}
                 <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
               </a>
             ) : (
-              <span className="rounded-md bg-paper px-2.5 py-1 text-sm font-medium text-ink">{s}</span>
+              <span className={`rounded-md px-2.5 py-1 text-sm font-medium ${plain}`}>{s}</span>
             )}
           </li>
         );
@@ -46,23 +51,33 @@ function StackChips({ group }: { group: StackGroup }) {
   );
 }
 
-function ProjectCard({ p }: { p: Project }) {
-  const showStacksOnRight = Boolean(p.featured && !p.roles);
+function ProjectCard({ p, index }: { p: Project; index: number }) {
+  const featured = Boolean(p.featured);
+  const showStacksOnRight = Boolean(featured && !p.roles);
+  const number = String(index + 1).padStart(2, "0");
+
   return (
     <article
-      className={`rounded-2xl border-2 border-ink bg-white p-6 shadow-card sm:p-8 ${
-        p.featured ? "lg:col-span-2 lg:grid lg:grid-cols-[1.25fr_0.75fr] lg:gap-10" : "flex flex-col"
+      className={`group flex h-full flex-col rounded-2xl border-2 border-ink bg-white p-6 shadow-card transition-transform duration-200 hover:-translate-y-1 sm:p-8 ${
+        featured ? "lg:col-span-2 lg:grid lg:grid-cols-[1.1fr_0.9fr] lg:gap-10" : ""
       }`}
     >
-      <div className="flex flex-col">
+      <div className="flex h-full flex-col">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h3 className="text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">{p.title}</h3>
+          <p className="inline-flex items-center gap-2.5 text-xs font-bold uppercase tracking-[0.18em] text-brand">
+            <span className="grid h-7 min-w-7 place-items-center rounded-lg border-2 border-ink bg-paper px-1.5 text-[11px] font-extrabold tracking-normal text-ink">
+              {number}
+            </span>
+            {featured ? "Projet principal" : "Projet"}
+          </p>
           <Status status={p.status} />
         </div>
-        <p className="mt-2 text-lg font-semibold text-brand">{p.tagline}</p>
+
+        <h3 className="mt-3 text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">{p.title}</h3>
+        <p className="mt-1.5 text-lg font-semibold text-brand">{p.tagline}</p>
         <p className="mt-4 max-w-prose leading-relaxed text-muted">{p.description}</p>
 
-        <ul className={`mt-6 grid gap-2.5 ${p.featured ? "sm:grid-cols-2" : ""}`}>
+        <ul className={`mt-5 grid gap-2.5 ${featured ? "sm:grid-cols-2" : ""}`}>
           {p.features.map((f) => (
             <li key={f} className="flex items-start gap-2.5 text-[15px] text-ink">
               <Check className="mt-0.5 h-4 w-4 shrink-0 text-brand" aria-hidden="true" />
@@ -71,16 +86,41 @@ function ProjectCard({ p }: { p: Project }) {
           ))}
         </ul>
 
-        {!showStacksOnRight ? (
-          <div className="mt-6 grid gap-3">
-            {p.stacks.map((group) => (
-              <StackChips key={group.label ?? "stack"} group={group} />
-            ))}
+        {p.roles ? (
+          <div className="mt-5">
+            <p className="text-xs font-bold uppercase tracking-[0.16em] text-muted">Un espace par rôle</p>
+            <ul className="mt-2.5 flex flex-wrap gap-2">
+              {p.roles.map((r) => (
+                <li
+                  key={r}
+                  className="inline-flex items-center gap-1.5 rounded-md border border-line bg-paper px-2.5 py-1 text-sm font-medium text-ink"
+                >
+                  <span className="h-1.5 w-1.5 rounded-sm bg-brand" aria-hidden="true" />
+                  {r}
+                </li>
+              ))}
+            </ul>
           </div>
         ) : null}
 
-        {p.href ? (
-          <div className="mt-8">
+        {!showStacksOnRight ? (
+          <div className="mt-auto pt-6">
+            <p className="text-xs font-bold uppercase tracking-[0.16em] text-muted">Stack</p>
+            <div className="mt-2.5 grid gap-3">
+              {p.stacks.map((group) => (
+                <StackChips key={group.label ?? "stack"} group={group} />
+              ))}
+            </div>
+            {p.href ? (
+              <div className="mt-6">
+                <Button variant="primary" href={p.href} className="w-full sm:w-auto">
+                  {p.ctaLabel ?? "Ouvrir le site"} <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                </Button>
+              </div>
+            ) : null}
+          </div>
+        ) : p.href ? (
+          <div className="mt-auto pt-6">
             <Button variant="primary" href={p.href} className="w-full sm:w-auto">
               {p.ctaLabel ?? "Ouvrir le site"} <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </Button>
@@ -88,31 +128,16 @@ function ProjectCard({ p }: { p: Project }) {
         ) : null}
       </div>
 
-      {p.roles ? (
-        <div className="mt-8 rounded-xl border border-line bg-paper p-5 lg:mt-0">
-          <h4 className="font-bold text-ink">Un espace par rôle</h4>
-          <ul className="mt-4 grid gap-2.5">
-            {p.roles.map((r) => (
-              <li
-                key={r}
-                className="flex min-h-11 items-center gap-3 rounded-lg border border-line bg-white px-4 text-[15px] font-medium text-ink"
-              >
-                <span className="h-2 w-2 rounded-sm bg-brand" aria-hidden="true" />
-                {r}
-              </li>
-            ))}
-          </ul>
-        </div>
-      ) : showStacksOnRight ? (
-        <div className="mt-8 rounded-xl border border-line bg-paper p-5 lg:mt-0">
-          <h4 className="font-bold text-ink">Stack technique</h4>
+      {showStacksOnRight ? (
+        <div className="mt-8 rounded-xl border-2 border-ink bg-ink p-5 text-white lg:mt-0">
+          <h4 className="text-lg font-bold">Stack technique</h4>
           <div className="mt-4 grid gap-4">
             {p.stacks.map((group) => (
               <div key={group.label ?? "stack"}>
                 {group.label ? (
-                  <p className="mb-2 text-xs font-bold uppercase tracking-wide text-muted">{group.label}</p>
+                  <p className="mb-2 text-xs font-bold uppercase tracking-[0.16em] text-white/55">{group.label}</p>
                 ) : null}
-                <StackChips group={group} />
+                <StackChips group={group} dark />
               </div>
             ))}
           </div>
@@ -131,8 +156,8 @@ export function Projects() {
           intro="Des produits en ligne et des projets complets, du design à la mise en ligne."
         />
         <div className="mt-12 grid gap-8 sm:mt-14 lg:grid-cols-2">
-          {projects.map((p) => (
-            <ProjectCard key={p.slug} p={p} />
+          {projects.map((p, i) => (
+            <ProjectCard key={p.slug} p={p} index={i} />
           ))}
         </div>
       </div>

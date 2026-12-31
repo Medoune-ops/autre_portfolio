@@ -2,7 +2,10 @@
 
 import { useEffect, useRef, useState } from "react";
 
-const SCENE = process.env.NEXT_PUBLIC_SPLINE_SCENE;
+// La variable d'environnement est optionnelle : on retombe sur la scène du portfolio.
+const SCENE =
+  process.env.NEXT_PUBLIC_SPLINE_SCENE ||
+  "https://prod.spline.design/kZDDjO5HuC9GJUM2/scene.splinecode";
 
 // La scène 3D ne se charge que lorsqu'elle approche de l'écran.
 export function RobotStage({ className = "" }: { className?: string }) {

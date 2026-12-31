@@ -43,7 +43,7 @@ export const projects: Project[] = [
   {
     slug: "tarteel",
     title: "Tarteel",
-    tagline: "Apprendre le Coran, façon Duolingo",
+    tagline: "Apprendre le Coran en s'amusant",
     description:
       "Une application mobile gamifiée avec Nour, une loutre au turban doré, pour guider la mémorisation jour après jour.",
     status: "En développement",

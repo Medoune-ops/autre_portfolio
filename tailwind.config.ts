@@ -1,68 +1,25 @@
 import type { Config } from "tailwindcss";
 
 const config: Config = {
-  content: [
-    "./app/**/*.{js,ts,jsx,tsx,mdx}",
-    "./components/**/*.{js,ts,jsx,tsx,mdx}",
-    "./data/**/*.{js,ts,jsx,tsx,mdx}",
-  ],
+  content: ["./app/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}", "./lib/**/*.{ts,tsx}"],
   theme: {
     extend: {
       colors: {
-        bg: "#f1f5f9",
-        neon: "#2872a1",
-        neon2: "#1c5a82",
-        ice: "#16232c",
-        mist: "#cbdde9",
-        steel: "#789a99",
-        amber: "#f59e0b",
-        border: "rgba(22, 35, 44, 0.12)",
-        input: "rgba(22, 35, 44, 0.12)",
-        ring: "#2872a1",
-        card: {
-          DEFAULT: "rgba(255, 255, 255, 0.72)",
-          foreground: "#16232c",
-        },
-        popover: {
-          DEFAULT: "rgba(255, 255, 255, 0.96)",
-          foreground: "#16232c",
-        },
-        primary: {
-          DEFAULT: "#2872a1",
-          foreground: "#ffffff",
-        },
-        secondary: {
-          DEFAULT: "rgba(120, 154, 153, 0.14)",
-          foreground: "#16232c",
-        },
-        accent: {
-          DEFAULT: "rgba(203, 221, 233, 0.5)",
-          foreground: "#16232c",
-        },
-        muted: {
-          DEFAULT: "rgba(22, 35, 44, 0.06)",
-          foreground: "rgba(22, 35, 44, 0.75)",
-        },
-        destructive: {
-          DEFAULT: "#ef4444",
-          foreground: "#ffffff",
-        },
-        "chart-2": "#789a99",
-        background: "#f1f5f9",
-        foreground: "#16232c",
-      },
-      ringOffsetColor: {
-        background: "#f1f5f9",
-      },
-      borderColor: {
-        DEFAULT: "rgba(22, 35, 44, 0.12)",
-      },
-      boxShadow: {
-        soft: "0 8px 30px rgba(22, 35, 44, 0.08)",
-        glow: "0 0 0 1px rgba(40, 114, 161, 0.16), 0 12px 40px rgba(40, 114, 161, 0.16)",
+        paper: "#f1f5f9",
+        ink: "#11242f",
+        brand: { DEFAULT: "#2872a1", dark: "#1c5276" },
+        amber: { DEFAULT: "#f59e0b", dark: "#b45309" },
+        line: "#cbd5e1",
+        muted: "#475569",
       },
       fontFamily: {
         sans: ["var(--font-inter)", "ui-sans-serif", "system-ui", "sans-serif"],
+      },
+      boxShadow: {
+        "pop-brand": "0 5px 0 0 #1c5276",
+        "pop-light": "0 5px 0 0 #cbd5e1",
+        "pop-amber": "0 5px 0 0 #b45309",
+        card: "0 6px 0 0 #cbd5e1",
       },
     },
   },

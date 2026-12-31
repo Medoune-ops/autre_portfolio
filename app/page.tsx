@@ -1,13 +1,23 @@
-import SiteBackground from "@/components/ui/site-background";
-import { PortfolioContent } from "@/components/sections/PortfolioContent";
+import { Navbar } from "@/components/Navbar";
+import { Hero } from "@/components/sections/Hero";
+import { Projects } from "@/components/sections/Projects";
+import { Skills } from "@/components/sections/Skills";
+import { Education } from "@/components/sections/Education";
+import { Contact } from "@/components/sections/Contact";
+import { Footer } from "@/components/Footer";
 
-export default function Page() {
+export default function Home() {
   return (
-    <div className="relative min-h-screen bg-[#f1f5f9] text-[#16232c]">
-      <SiteBackground />
-      <div className="relative z-10">
-        <PortfolioContent active={true} />
-      </div>
-    </div>
+    <>
+      <Navbar />
+      <main>
+        <Hero />
+        <Projects />
+        <Skills />
+        <Education />
+        <Contact />
+      </main>
+      <Footer />
+    </>
   );
 }
